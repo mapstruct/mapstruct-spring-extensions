@@ -3,6 +3,14 @@
   "extends": [
     "config:recommended"
   ],
+  "hostRules": [
+    {
+      "matchHost": "repo.maven.apache.org",
+      "concurrentRequestLimit": 1,
+      "maxRequestsPerSecond": 1,
+      "maxRetryAfter": 300
+    }
+  ],
   "packageRules": [
     {
       "description": "Group and squash-merge all non-major updates after all status checks pass",
