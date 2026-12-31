@@ -2,5 +2,16 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "Group and squash-merge all non-major updates after all status checks pass",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major-dependencies",
+      "automerge": true,
+      "automergeStrategy": "squash",
+      "platformAutomerge": false
+    }
   ]
 }
